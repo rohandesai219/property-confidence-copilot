@@ -56,16 +56,16 @@ $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") $("#
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#sheet").hidden = true; });
 
 /* ---------------- chat ---------------- */
-function addMsg(html, who) {
+function addMsg(html, who, target) {
   const d = document.createElement("div");
   d.className = `msg ${who}`;
   d.innerHTML = html;
-  $("#thread").appendChild(d);
+  (target || $("#thread")).appendChild(d);
   d.scrollIntoView({ behavior: "smooth", block: "end" });
   return d;
 }
 
-function renderAnswer(r) {
+function renderAnswer(r, target) {
   const order = [];
   const chip = (c) => {
     if (!c) return "";
@@ -89,7 +89,7 @@ function renderAnswer(r) {
       <details class="footer"><summary>Checked / Not checked</summary>${list("Checked", (r.checked || []).map(esc))}${list("Not checked", (r.not_checked || []).map(esc))}</details>`;
   } else html += `<p class="muted" style="margin-top:8px">${esc(r.next_step)}</p>`;
   html += `<div class="asof">Information as of: ${esc(r.info_as_of)} · ${esc(r.trace?.model || "")}</div>`;
-  const el = addMsg(html, "bot");
+  const el = addMsg(html, "bot", target);
   el.querySelectorAll(".chip").forEach((b) => (b.onclick = () => openSource(b.dataset.cite, r.sources[b.dataset.cite])));
   el.querySelectorAll(".options button").forEach((b) => (b.onclick = () => ask(b.dataset.q)));
   const br = el.querySelector("[data-brief]");
@@ -145,7 +145,8 @@ function stripChart(p) {
 function renderReport(r) {
   REPORT = r;
   const p = r.price;
-  $("#caseLine").textContent = `${r.case.flat}, ${r.case.society} · ${r.case.location} · asking ${r.asking_display}`;
+  window.CASE_LINE = `Sample case: ${r.case.flat}, ${r.case.society} · ${r.case.location} · asking ${r.asking_display}`;
+  if (!document.querySelector('.tabs [data-tab="check"][aria-selected="true"]')) $("#caseLine").textContent = window.CASE_LINE;
   const quarantined = new Set(r.quarantined.map((c) => c.split("-").slice(0, 2).join("-")));
   const chainHtml = r.chain
     .map((l) => `<li class="${l.status}"><div class="t">${l.status === "found" ? esc(l.date) : "Missing link"}: ${esc(l.from)} → ${esc(l.to)}</div>

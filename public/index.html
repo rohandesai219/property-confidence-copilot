@@ -22,13 +22,35 @@
       </div>
     </div>
     <nav class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="chat">Ask</button>
+      <button role="tab" aria-selected="true" data-tab="check">Check a flat</button>
+      <button role="tab" aria-selected="false" data-tab="chat">Sample case</button>
       <button role="tab" aria-selected="false" data-tab="report">Evidence report</button>
     </nav>
   </header>
 
   <main>
-    <section id="tab-chat" class="panel active" aria-label="Chat">
+    <section id="tab-check" class="panel active" aria-label="Check a flat">
+      <div class="check-wrap">
+        <form id="checkForm" class="card check-form" autocomplete="off">
+          <h2>Check a flat against registered sales</h2>
+          <label for="society">Society</label>
+          <select id="society" required><option value="">Loading societies…</option></select>
+          <div class="row2">
+            <div><label for="flat">Flat no. <span class="opt">(optional)</span></label><input id="flat" placeholder="e.g. B-702" maxlength="20" /></div>
+            <div><label for="carpet">Carpet area (sq ft)</label><input id="carpet" type="number" inputmode="numeric" min="150" max="5000" required placeholder="e.g. 540" /></div>
+          </div>
+          <label for="ask">Asking price (₹ lakh)</label>
+          <input id="ask" type="number" inputmode="decimal" step="0.01" min="1" required placeholder="e.g. 138 for ₹1.38 crore" />
+          <button class="btn wide" type="submit">Compare with registered sales</button>
+          <button type="button" class="linkbtn" id="example">Fill in an example</button>
+          <p class="note">Use the carpet area from the agreement, not the broker's built-up figure. Sales records are synthetic for this demo.</p>
+        </form>
+        <div id="checkResult"></div>
+        <div class="card"><h2>My flats</h2><ul id="myFlats" class="saved-list"></ul><p class="note" id="saveNote"></p></div>
+      </div>
+    </section>
+
+    <section id="tab-chat" class="panel" aria-label="Chat">
       <div id="thread" class="thread" aria-live="polite">
         <div class="msg bot intro">
           <p><strong>Hi, I check one shortlisted resale flat at a time.</strong> I compare the asking price with <em>registered</em> same-society sales and tell you what the seller's papers prove or leave open. Every figure carries a citation you can tap.</p>
@@ -56,5 +78,6 @@
   </div>
 
   <script src="/app.js"></script>
+  <script src="/check.js"></script>
 </body>
 </html>

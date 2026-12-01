@@ -8,6 +8,7 @@ A RAG app for first-time resale home buyers in Mumbai MMR. It compares a flat's 
 | PRD requirement | Where |
 |---|---|
 | US1 price check: SQL filter (same society, 24 months, ±25% carpet), rates and gaps computed in code | `copilot/price.py` |
+| Check a flat: any of 8 MMR societies (73 synthetic registered sales), buyer's flats saved on their device | `copilot/check.py`, `public/check.js`, `tools/gen_mmr.py` |
 | US2/US3 claim and paper checks with page citations | `copilot/pipeline.py` |
 | US7 chronological ownership chain with gap and share-certificate mismatch flags | `copilot/data/case_demo.json`, `pipeline._chain_evidence` |
 | US5 open-items tracker naming who must act; 16-item checklist | `pipeline._open_items` |

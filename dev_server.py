@@ -10,7 +10,7 @@ from pathlib import Path
 from copilot import web
 
 ROOT = Path(__file__).parent / "public"
-ROUTES_GET = {"/api/health": web.health, "/api/report": web.report, "/api/lawyer-brief": web.brief}
+ROUTES_GET = {"/api/health": web.health, "/api/societies": web.societies, "/api/report": web.report, "/api/lawyer-brief": web.brief}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -32,14 +32,15 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        if self.path.split("?")[0] != "/api/chat":
+        route = {"/api/chat": web.chat, "/api/check": web.check}.get(self.path.split("?")[0])
+        if not route:
             return self._send(404, {"error": "not found"})
         n = int(self.headers.get("Content-Length", 0) or 0)
         try:
             payload = json.loads(self.rfile.read(n) or b"{}")
         except json.JSONDecodeError:
             payload = {}
-        self._send(*web.chat(payload, self.client_address[0]))
+        self._send(*route(payload, self.client_address[0]))
 
 
 if __name__ == "__main__":

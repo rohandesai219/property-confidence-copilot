@@ -33,6 +33,22 @@ async def chat(request: Request):
     return JSONResponse(body, status_code=code)
 
 
+@app.get("/api/societies")
+def societies():
+    code, body = web.societies()
+    return JSONResponse(body, status_code=code)
+
+
+@app.post("/api/check")
+async def check(request: Request):
+    try:
+        payload = await request.json()
+    except Exception:
+        payload = {}
+    code, body = web.check(payload, _ip(request))
+    return JSONResponse(body, status_code=code)
+
+
 @app.get("/api/report")
 def report():
     code, body = web.report()

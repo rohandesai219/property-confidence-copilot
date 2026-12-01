@@ -18,6 +18,24 @@ def _sales_payload() -> dict:
     return json.loads((DATA / "sales.json").read_text(encoding="utf-8"))
 
 
+@lru_cache(maxsize=1)
+def _mmr_payload() -> dict:
+    p = DATA / "sales_mmr.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"societies": [], "rows": []}
+
+
+SOCIETY_META = {"Nilgiri CHS": "Thane (W)"}
+
+
+def societies() -> list[dict]:
+    """Societies with at least one registered-sale row, with locality and row count."""
+    meta = {**SOCIETY_META, **{m["society"]: m["locality"] for m in _mmr_payload()["societies"]}}
+    counts: dict[str, int] = {}
+    for r in _sales_payload()["rows"] + _mmr_payload()["rows"]:
+        counts[r["society"]] = counts.get(r["society"], 0) + 1
+    return [{"society": s, "locality": meta.get(s, ""), "sales": n} for s, n in sorted(counts.items())]
+
+
 def extract_date() -> str:
     return _sales_payload()["extract_date"]
 
@@ -33,7 +51,7 @@ def sales_db() -> sqlite3.Connection:
     )
     con.executemany(
         "INSERT INTO sales VALUES (:society,:building,:flat,:carpet_sqft,:price_inr,:reg_no,:reg_date,:sro)",
-        _sales_payload()["rows"],
+        _sales_payload()["rows"] + _mmr_payload()["rows"],
     )
     con.commit()
     return con

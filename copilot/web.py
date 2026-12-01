@@ -2,7 +2,8 @@
 import time
 from collections import defaultdict, deque
 
-from . import pipeline
+from . import check as checker
+from . import pipeline, store
 
 DEMO_CASE = "demo-b702"   # public demo: every visitor sees the same read-only sample case
 RATE = 20                 # requests per IP per minute (per serverless instance)
@@ -32,6 +33,16 @@ def chat(payload: dict, ip: str = "-") -> tuple[int, dict]:
     if not q:
         return 400, {"error": "Ask a question."}
     return 200, pipeline.answer(q, session_case_id())
+
+
+def societies() -> tuple[int, dict]:
+    return 200, {"societies": store.societies(), "info_as_of": store.extract_date()}
+
+
+def check(payload: dict, ip: str = "-") -> tuple[int, dict]:
+    if rate_limited(ip):
+        return 429, {"error": "Too many requests. Please wait a minute."}
+    return checker.check_flat(payload)
 
 
 def report() -> tuple[int, dict]:
