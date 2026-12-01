@@ -65,6 +65,12 @@ def _resp(case, state, answer, evidence, still_open, next_step, lawyer, checked,
     }
 
 
+def _rel(pct, what):
+    if pct == 0:
+        return f"level with {what}"
+    return f"{abs(pct)}% {'above' if pct > 0 else 'below'} {what}"
+
+
 def _ev(text, cite=None):
     return {"text": text, "cite": cite}
 
@@ -87,12 +93,13 @@ def _price(case, q):
         ev.append(_ev(f"Carpet area {carpet} sq ft (registered agreement)", "D1 p1"))
     for r in rows:
         ev.append(_ev(f"{r['flat']}: {r['carpet_sqft']} sq ft carpet, {inr(r['price_inr'])} = ₹{num(r['rate_psf'])}/sq ft, registered {nice_date(r['reg_date'])}", r["reg_no"]))
-    ev.append(_ev(f"At the highest registered rate (₹{num(pc['max_rate'])}/sq ft), {carpet} sq ft comes to {inr(pc['value_at_max_rate'])}, which is {lakh(pc['gap_to_max_inr'])} below the asking price"))
+    side = "below" if pc["gap_to_max_inr"] >= 0 else "above"
+    ev.append(_ev(f"At the highest registered rate (₹{num(pc['max_rate'])}/sq ft), {carpet} sq ft comes to {inr(pc['value_at_max_rate'])}, which is {lakh(abs(pc['gap_to_max_inr']))} {side} the asking price"))
     for r in pc["outliers"]:
         ev.append(_ev(f"Excluded as outlier (>25% from society median): {r['flat']} at ₹{num(r['rate_psf'])}/sq ft", r["reg_no"]))
     answer = (f"The asking price works out to ₹{num(pc['asking_rate'])}/sq ft of carpet area. "
               f"The {pc['count']} registered same-society sales from the last 24 months range from ₹{num(pc['min_rate'])} to ₹{num(pc['max_rate'])}/sq ft, "
-              f"so the ask is {pc['gap_vs_max_pct']}% above the highest and {pc['gap_vs_median_pct']}% above the median (₹{num(pc['median_rate'])}/sq ft). "
+              f"so the ask is {_rel(pc['gap_vs_max_pct'], 'the highest')} and {_rel(pc['gap_vs_median_pct'], 'the median')} (₹{num(pc['median_rate'])}/sq ft). "
               "This is a comparison, not a valuation.")
     return _resp(case, SUPPORTED, answer, ev,
                  ["Floor, view, renovation and parking differ flat to flat and are not reflected in these rates",
