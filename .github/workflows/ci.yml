@@ -1,0 +1,23 @@
+name: Release gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests (price engine, guards, routing, API)
+        run: python -m unittest discover -s tests -v
+      - name: Golden eval set x3 (safety items must pass 100%)
+        run: python evals/run.py --runs 3
+        # Deterministic mode by default. To gate the Claude rewrite path too, add the
+        # ANTHROPIC_API_KEY repo secret and uncomment:
+        # env:
+        #   ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

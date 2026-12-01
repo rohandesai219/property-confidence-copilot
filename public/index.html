@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Property Confidence Copilot · Demo</title>
+  <meta name="description" content="Check a resale flat's asking price against registered same-society sales and see what the seller's papers prove, with a citation on every figure." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="demo-banner" role="note">
+    Demo with <strong>synthetic sales data</strong> and <strong>anonymized sample papers</strong>. This is not legal or valuation advice.
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">₹</span>
+      <div>
+        <h1>Property Confidence Copilot</h1>
+        <p class="sub" id="caseLine">Loading case…</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="chat">Ask</button>
+      <button role="tab" aria-selected="false" data-tab="report">Evidence report</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-chat" class="panel active" aria-label="Chat">
+      <div id="thread" class="thread" aria-live="polite">
+        <div class="msg bot intro">
+          <p><strong>Hi, I check one shortlisted resale flat at a time.</strong> I compare the asking price with <em>registered</em> same-society sales and tell you what the seller's papers prove or leave open. Every figure carries a citation you can tap.</p>
+          <p class="muted">I never call a price fair or a title clear. That needs a valuer or a lawyer.</p>
+        </div>
+      </div>
+      <div class="suggest" id="suggest"></div>
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="q" name="q" placeholder="Ask about price, papers or open items…" aria-label="Your question" maxlength="1000" />
+        <button type="submit" aria-label="Send">Send</button>
+      </form>
+    </section>
+
+    <section id="tab-report" class="panel" aria-label="Evidence report">
+      <div id="report" class="report"><p class="muted">Loading report…</p></div>
+    </section>
+  </main>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="close" id="sheetClose" aria-label="Close">×</button>
+      <h3 id="sheetTitle"></h3>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

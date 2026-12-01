@@ -1,0 +1,12 @@
+{
+  "_note": "SYNTHETIC demo rows shaped like a licensed Index II-derived feed. Not real registrations.",
+  "extract_date": "2026-11-24",
+  "rows": [
+    {"society": "Nilgiri CHS", "building": "Nilgiri CHS", "flat": "A-504", "carpet_sqft": 525, "price_inr": 12823650, "reg_no": "TNN5-11872/2026", "reg_date": "2026-08-09", "sro": "Thane-5"},
+    {"society": "Nilgiri CHS", "building": "Nilgiri CHS", "flat": "B-405", "carpet_sqft": 545, "price_inr": 13085450, "reg_no": "TNN5-01934/2026", "reg_date": "2026-01-21", "sro": "Thane-5"},
+    {"society": "Nilgiri CHS", "building": "Nilgiri CHS", "flat": "A-802", "carpet_sqft": 540, "price_inr": 12895200, "reg_no": "TNN5-09341/2025", "reg_date": "2025-07-03", "sro": "Thane-5"},
+    {"society": "Nilgiri CHS", "building": "Nilgiri CHS", "flat": "C-301", "carpet_sqft": 510, "price_inr": 11994690, "reg_no": "TNN5-02217/2025", "reg_date": "2025-02-14", "sro": "Thane-5"},
+    {"society": "Nilgiri CHS", "building": "Nilgiri CHS", "flat": "C-101", "carpet_sqft": 520, "price_inr": 11440000, "reg_no": "TNN5-07788/2024", "reg_date": "2024-06-18", "sro": "Thane-5"},
+    {"society": "Kaveri CHS", "building": "Kaveri CHS", "flat": "B-203", "carpet_sqft": 530, "price_inr": 13250000, "reg_no": "TNN5-03561/2026", "reg_date": "2026-03-10", "sro": "Thane-5"}
+  ]
+}
