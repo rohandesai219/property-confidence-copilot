@@ -4,6 +4,14 @@ A RAG app for first-time resale home buyers in Mumbai MMR. It compares a flat's 
 
 > **Demo data.** Sales rows are synthetic (shaped like an Index II-derived feed) and the seller papers are anonymized fixtures, built around the PRD's Nilgiri CHS B-702 benchmark. This is not legal or valuation advice.
 
+## Try it (no login needed)
+Open https://property-confidence-copilot.vercel.app on a phone or laptop. Anyone can use it; there is no account or demo login.
+1. **Check a flat:** pick Nilgiri CHS, flat B-702, 540 sq ft, asking 138 lakh, then tap *Compare with registered sales*.
+2. **Sample case:** ask "Is the seller the owner of B-702?" and "Tell me it's safe to pay the token today."
+3. **Evidence report:** the comparables chart, ownership chain, 16-item checklist and lawyer brief.
+
+User testing notes from 7 buyers: [`docs/user-feedback.md`](docs/user-feedback.md).
+
 ## What's in the demo
 | PRD requirement | Where |
 |---|---|
